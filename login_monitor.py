@@ -68,16 +68,33 @@ def check_success_after_threshold(events):
 
     return alerts
 
-
+# Här körs själva programmet dock testas våra funktioner innan.
 if __name__ == "__main__":
+    failed_events = [
+        {"ip_address": "192.0.2.1", "status": "failed"},
+        {"ip_address": "192.0.2.1", "status": "failed"},
+        {"ip_address": "192.0.2.1", "status": "failed"},
+        {"ip_address": "192.0.2.1", "status": "failed"},
+    ]
+
+    warnings = check_attempt_threshold(failed_events)
+    assert len(warnings) == 1, "Förväntade en varning"
+    assert warnings[0]["severity"] == "warning"
+
+    events_with_success = failed_events + [
+        {"ip_address": "192.0.2.1", "status": "success"}
+    ]
+    critical_alerts = check_success_after_threshold(events_with_success)
+    assert len(critical_alerts) == 1, "Förväntade ett kritiskt larm"
+    assert critical_alerts[0]["severity"] == "critical"
+
+    print("Alla assert-tester passerade.")
+
     with open("login_events.json", "r", encoding="utf-8") as file:
         events = json.load(file)
 
     alerts = check_attempt_threshold(events)
     alerts += check_success_after_threshold(events)
-
-    with open("login_report.json", "w", encoding="utf-8") as file:
-        json.dump({"events": events, "alerts": alerts}, file, indent=2)
 
     for alert in alerts:
         print(alert["message"])
