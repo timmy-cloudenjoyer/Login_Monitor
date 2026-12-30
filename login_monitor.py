@@ -88,6 +88,15 @@ if __name__ == "__main__":
     assert len(critical_alerts) == 1, "Förväntade ett kritiskt larm"
     assert critical_alerts[0]["severity"] == "critical"
 
+    three_failed_events = [
+        {"ip_address": "192.0.2.1", "status": "failed"},
+        {"ip_address": "192.0.2.1", "status": "failed"},
+        {"ip_address": "192.0.2.1", "status": "failed"},
+    ]
+    assert check_attempt_threshold(three_failed_events) == [], (
+        "Tre misslyckade försök ska inte ge en varning"
+    )
+
     print("Alla assert-tester passerade.")
 
     with open("login_events.json", "r", encoding="utf-8") as file:
