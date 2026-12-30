@@ -1,0 +1,5 @@
+Detta verktyg är till för att övervaka loggar inom en JSON fil med 2 nyckel par som behövs för att programmet ska funka Dessa nyckel par är ip address så programmet kan hämta upp ip addressen kopplad till den nyckeln, sedan status för att se om en inloggning hamnar inom failed eller success annan data inom olika index på dictionary blir ignorerade.
+
+Hur det används är att du kopplade en json fil med rätt Dictionary struktur med tidigare sagda nyckel par så kan programmet snabbt gå igenom filen och ge ut Alerts baserade på tidigare inbyggda regler som detta fall är 4 inloggningar eller mer ger ut Alert: "Warning" samt 4 inloggningar eller högre med en lyckad inloggning får Alert: "Kritiskt".
+
+För att kunna uttnyttja detta program behövs python samt en JSON med rätt nyckel par, samt att man kopplar json filen till variablen events som indikerars inom koden.
