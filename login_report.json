@@ -1,0 +1,44 @@
+{
+  "events": [
+    {
+      "timestamp": "2026-12-30T08:00:00",
+      "ip_address": "203.0.113.10",
+      "status": "failed"
+    },
+    {
+      "timestamp": "2026-12-30T08:01:00",
+      "ip_address": "203.0.113.10",
+      "status": "failed"
+    },
+    {
+      "timestamp": "2026-12-30T08:02:00",
+      "ip_address": "203.0.113.10",
+      "status": "failed"
+    },
+    {
+      "timestamp": "2026-12-30T08:03:00",
+      "ip_address": "203.0.113.10",
+      "status": "failed"
+    },
+    {
+      "timestamp": "2026-12-30T08:04:00",
+      "ip_address": "203.0.113.10",
+      "status": "success"
+    }
+  ],
+  "alerts": [
+    {
+      "severity": "warning",
+      "ip_address": "203.0.113.10",
+      "failed_attempts": 4,
+      "message": "VARNING: 203.0.113.10 har 4 misslyckade inloggningsförsök."
+    },
+    {
+      "severity": "critical",
+      "ip_address": "203.0.113.10",
+      "failed_attempts": 4,
+      "event_index": 5,
+      "message": "KRITISKT: 203.0.113.10 lyckades logga in efter 4 misslyckade försök. Kontrollera loggen."
+    }
+  ]
+}

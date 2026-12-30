@@ -1,0 +1,7 @@
+Mitt verktyg:Inloggnings läsare
+Problemet:Ingen övervakning gällande inloggnings försök och vart de kommer ifrån samt gräns för hur många försök som tillåts
+Varför det är viktigt:Detta är viktigt för det tillåter oss att övervaka tillgången till våra system och vart dem som får tillgång befinner sig
+Regel 1: 4 Försök för inloggning ska utlösa ett Larm som visar hur många försök samt Vilken ip addressering försöken kommer ifrån
+Regel 2: Överskrids gränsen och inloggning lyckas så ska ett kritiskt larm utges bredvid loggen som visar att detta måste kollas igenom
+AI:n frågade mig:Om jag ville ha per ip adress hur många försök som skedde, samt om det skulle specifikt vara en json fil
+Jag bestämde:Jag bestämde att ha försök per ip address samt att hålla informationen inom en json fil
