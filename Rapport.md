@@ -10,4 +10,4 @@ Tillsammans Så utför första funktionen check_attempt_threshold min koll på a
 
 Jag delade upp dem på detta sätt för att lättare övervaka min kod så om jag vill utföra ändringar inom min kod så är det lättare om de är i sina egna funktioner samt att andra som vill läsa min kod har det lättare att följa det som sker i koden.
 
-4. Varje regel kollar 1 sak var och utger larm efter dessa, Första regeln kollar efter 4 eller mer inloggningsförsök från en ip address och utger en "warning" alert för misstänksam inloggningsbeteende därefter utger min andra regel en "kritisk" varning om de lyckats logga in med 4 eller mer inloggnings försök från samma ip address
+4. Varje regel kollar 1 sak var och utger larm efter dessa, Första regeln kollar efter 4 eller mer inloggningsförsök från en ip address och utger en "warning" alert för misstänksam inloggningsbeteende därefter utger min andra regel en "kritisk" varning om de lyckats logga in med 4 eller mer inloggnings försök från samma ip address.
