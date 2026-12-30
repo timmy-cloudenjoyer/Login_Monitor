@@ -77,17 +77,21 @@ if __name__ == "__main__":
         {"ip_address": "192.0.2.1", "status": "failed"},
     ]
 
+    # Testar vår första funktion med av gränsning på 4 misslyckade försök. Samt varningen vi förväntar oss.
     warnings = check_attempt_threshold(failed_events)
     assert len(warnings) == 1, "Förväntade en varning"
     assert warnings[0]["severity"] == "warning"
 
+    #Här läggs sedan första testet till med en lyckad inloggning.
     events_with_success = failed_events + [
         {"ip_address": "192.0.2.1", "status": "success"}
     ]
+    # Testar vår andra funktion med en lyckad inloggning efter 4 misslyckade försök. Samt de larm vi förväntar oss.
     critical_alerts = check_success_after_threshold(events_with_success)
     assert len(critical_alerts) == 1, "Förväntade ett kritiskt larm"
     assert critical_alerts[0]["severity"] == "critical"
 
+    # Sista assert-testet kontrollerar att tre misslyckade försök inte ger någon varning.
     three_failed_events = [
         {"ip_address": "192.0.2.1", "status": "failed"},
         {"ip_address": "192.0.2.1", "status": "failed"},
